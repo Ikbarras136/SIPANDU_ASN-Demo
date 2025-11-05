@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIPADU ASN v3 PRO</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.3.0/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <div id="splash" class="screen splash">
+    <div class="splash-card">
+      <svg width="84" height="84" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0b7a78"></rect><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <h1>SIPADU ASN</h1>
+      <p>Sistem Pencatatan Administrasi Pegawai Terpadu</p>
+      <div class="loader"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="login" class="screen login hidden">
+    <div class="card login-card">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0b7a78"></rect><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <div>
+          <h2>SIPADU ASN</h2>
+          <small>Masuk untuk melanjutkan</small>
+        </div>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <label>Username<input id="username" required placeholder="admin"></label>
+        <label>Password<input id="password" type="password" required placeholder="password"></label>
+        <div class="actions">
+          <button type="submit" class="primary">Masuk</button>
+          <button type="button" id="demoBtn" class="ghost">Demo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-top">
+        <div class="logo"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0b7a78"></rect><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+        <div class="brand-text">
+          <div class="title">SIPADU ASN</div>
+          <div class="subtitle">Sistem Pegawai</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button data-module="dashboard" class="nav-btn active">Dashboard</button>
+        <button data-module="pegawai" class="nav-btn">Data Pegawai</button>
+        <button data-module="pangkat" class="nav-btn">Kenaikan Pangkat</button>
+        <button data-module="kgb" class="nav-btn">Kenaikan Gaji Berkala</button>
+        <button data-module="pensiun" class="nav-btn">Pensiun</button>
+        <button data-module="pengingat" class="nav-btn">Pengingat</button>
+        <button data-module="pengaturan" class="nav-btn">Pengaturan</button>
+      </nav>
+      <div class="side-bottom">
+        <button id="logoutBtn" class="ghost">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="left">
+          <h2 id="pageTitle">Dashboard</h2>
+          <small id="pageSubtitle">Ringkasan & notifikasi</small>
+        </div>
+        <div class="right">
+          <input id="search" placeholder="Cari nama atau NIP..." />
+          <button id="toggleTheme" class="icon-btn" title="Toggle theme">🌓</button>
+          <button id="notifBell" class="icon-btn" title="Notifikasi">🔔</button>
+        </div>
+      </header>
+
+      <section id="content" class="content"></section>
+
+      <div id="toastContainer" class="toast-container"></div>
+
+      <footer class="footer">SIPADU ASN • © <span id="year"></span></footer>
+    </main>
+  </div>
+</body>
+</html>
